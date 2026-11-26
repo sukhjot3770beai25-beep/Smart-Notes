@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{PAGE_TITLE}} - Smart Notes</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="logo" href="/dashboard">&#128221; Smart Notes</a>
+        <div class="back"><a href="/dashboard">&larr; Back to dashboard</a></div>
+    </header>
+
+    <div class="editor">
+        <h2>{{PAGE_TITLE}}</h2>
+
+        <form method="post" action="/save">
+            <input type="hidden" name="id" value="{{ID}}">
+
+            <label>Title</label>
+            <input type="text" name="title" value="{{TITLE}}" required>
+
+            <div class="row">
+                <div>
+                    <label>Folder</label>
+                    <select name="folder">
+                        {{FOLDER_OPTIONS}}
+                    </select>
+                </div>
+                <div>
+                    <label>Tags (comma separated)</label>
+                    <input type="text" name="tags" value="{{TAGS}}" placeholder="java, exam, todo">
+                </div>
+            </div>
+
+            <label>Note</label>
+            <textarea name="content" rows="14" placeholder="Write your note here...">{{CONTENT}}</textarea>
+
+            <button class="btn">Save Note</button>
+            <a class="btn light" href="/dashboard">Cancel</a>
+        </form>
+    </div>
+
+</body>
+</html>

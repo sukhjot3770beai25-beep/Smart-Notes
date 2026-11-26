@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Notes</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="logo" href="/dashboard">&#128221; Smart Notes</a>
+
+        <form class="search" method="get" action="/dashboard">
+            <input type="hidden" name="folder" value="{{FOLDER_ID}}">
+            <input type="hidden" name="tag" value="{{TAG}}">
+            <input type="text" name="q" value="{{SEARCH}}" placeholder="Search title, content or tags...">
+            <select name="sort">
+                <option value="date" {{DATE_SELECTED}}>Newest first</option>
+                <option value="title" {{TITLE_SELECTED}}>Title A-Z</option>
+            </select>
+            <button class="btn">Go</button>
+        </form>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <a class="btn full" href="/new">+ New Note</a>
+
+            <h3>Folders</h3>
+            <ul class="folders">
+                {{FOLDERS}}
+            </ul>
+            <form class="add-folder" method="post" action="/folder/add">
+                <input type="text" name="name" placeholder="New folder name" required>
+                <button class="btn small">Add</button>
+            </form>
+
+            <h3>Tags</h3>
+            <div class="tag-list">
+                {{TAGS}}
+            </div>
+
+            <h3>Recently Updated</h3>
+            <ul class="recent">
+                {{RECENT}}
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h2>{{HEADING}}</h2>
+            {{SUGGESTIONS}}
+            {{NOTES}}
+        </main>
+
+    </div>
+</body>
+</html>
